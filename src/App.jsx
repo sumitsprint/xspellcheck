@@ -1,34 +1,51 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [text, setText] = useState("");
+  const [suggestion, setSuggestion] = useState("");
+   const customDictionary = {
+    teh: "the",
+    wrok: "work",
+    fot: "for",
+    exampl: "example"
+  };
+
+  const handleChange = (e) => {
+     const value = e.target.value;
+    setText(value);
+    if(!value.trim()){
+      setSuggestion("");
+      return;
+    }
+    const words = value.match(/[A-Za-z]+/g) || []
+    let found = "";
+    for(const w of words){
+      const lower = w.toLowerCase();
+      if(customDictionary[lower]){
+        found = customDictionary[lower]
+break;
+      }
+    }
+    setSuggestion(found);
+  }
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+   <div>
+
+    <h1>Spell Check and Auto-Correction</h1>
+     <textarea
+        placeholder="Enter text..."
+        rows={10}
+        cols={50}
+        value = {text}
+        onChange = {handleChange}
+      />
+       {suggestion && (
+        <p>Did you mean: <strong>{suggestion}</strong>?</p>
+      )}
+   </div>
   )
 }
 
